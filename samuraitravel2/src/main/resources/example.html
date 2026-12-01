@@ -1,0 +1,186 @@
+1<!--======== 前略 ========-->
+
+
+2            
+
+
+3            <main>
+
+
+4                <div class="container pt-4 pb-5 moattravel-container">
+
+
+5                    <div class="row justify-content-center">
+
+
+6                        <div class="col-xxl-9 col-xl-10 col-lg-11">
+
+
+7                            
+
+
+8                            <h1 class="mb-4 text-center">民宿一覧</h1>   
+
+
+9                            
+
+
+10                            <div class="d-flex justify-content-end">                                
+
+
+11                                <a href="#" class="btn text-white shadow-sm mb-3 moattravel-btn">登録</a>
+
+
+12                            </div>                                                          
+
+
+13                            
+
+
+14                            <table class="table">
+
+
+15                                <thead>
+
+
+16                                    <tr>
+
+
+17                                        <th scope="col">ID</th>
+
+
+18                                        <th scope="col">民宿名</th>
+
+
+19                                        <th scope="col">郵便番号</th>
+
+
+20                                        <th scope="col">住所</th>
+
+
+21                                        <th scope="col">電話番号</th>
+
+
+22                                        <th scope="col"></th>                                        
+
+
+23                                    </tr>
+
+
+24                                </thead>   
+
+
+25                                <tbody>                                                     
+
+
+26                                    <tr th:each="house : ${housePage}">
+
+
+27                                        <td th:text="${house.getId()}"></td>
+
+
+28                                        <td th:text="${house.getName()}"></td>
+
+
+29                                        <td th:text="${house.getPostalCode()}"></td>
+
+
+30                                        <td th:text="${house.getAddress()}"></td>
+
+
+31                                        <td th:text="${house.getPhoneNumber()}"></td>
+
+
+32                                        <td><a href="#">詳細</a></td>                                                                                
+
+
+33                                    </tr>                                      
+
+
+34                                </tbody>
+
+
+35                            </table> 
+
+
+36                            
+
+
+37                             <!-- ページネーション -->
+
+
+38                             <div th:if="${housePage.getTotalPages() > 1}" class="d-flex justify-content-center">
+
+
+39                                 <nav aria-label="民宿一覧ページ">
+
+
+40                                     <ul class="pagination">
+
+
+41                                         <li class="page-item">
+
+
+42                                             <span th:if="${housePage.isFirst()}" class="page-link disabled">前</span>
+
+
+43                                             <a th:unless="${housePage.isFirst()}" th:href="@{/admin/houses(page = ${housePage.getNumber() - 1})}" class="page-link moattravel-page-link">前</a>
+
+
+44                                         </li>
+each
+45                                         <li th:each="i : ${#numbers.sequence(0, housePage.getTotalPages() - 1)}" class="page-item">
+
+
+46                                             <span th:if="${i == housePage.getNumber()}" class="page-link active moattravel-active" th:text="${i + 1}"></span>
+
+
+47                                             <a th:unless="${i == housePage.getNumber()}" th:href="@{/admin/houses(page = ${i})}" class="page-link moattravel-page-link" th:text="${i + 1}"></a>
+
+
+48                                         </li>
+
+
+49                                         <li class="page-item">                        
+
+
+50                                             <span th:if="${housePage.isLast()}" class="page-link disabled">次</span>
+
+
+51                                             <a th:unless="${housePage.isLast()}" th:href="@{/admin/houses(page = ${housePage.getNumber() + 1})}" class="page-link moattravel-page-link">次</a>
+
+
+52                                         </li>
+
+
+53                                     </ul>
+
+
+54                                 </nav> 
+
+
+55                             </div>                                                                   
+
+
+56                        </div>
+
+
+57                    </div>
+
+
+58                </div>              
+
+
+59            </main>
+
+
+60            
+
+
+61<!--======== 後略 ========-->
+
+
+62
+
+
+Copy
