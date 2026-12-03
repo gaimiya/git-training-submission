@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="https://www.thymeleaf.org">
+<html xmlns:th="https://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
 	<div th:replace="~{fragment :: meta}"></div>
@@ -56,7 +56,7 @@
 										<div class="modal-dialog">
 											<div class="modal-content">
 												<div class="modal-header">
-													<h5 class="modal-title" th:id="${'deleteHousemodalLabel' + house.getId()}" th:text="${house.getName() + 'を削除してもよろしいですか？'}"></h5>
+													<h5 class="modal-title" th:id="${'deleteHouseModalLabel' + house.getId()}" th:text="${house.getName() + 'を削除してもよろしいですか？'}"></h5>
 													<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="閉じる"></button>
 												</div>
 												<div class="modal-footer">
@@ -107,7 +107,7 @@
 		
 	</div>
 	
-	<div th:replace="~{fragment :: script}"></div>
+	<div th:replace="~{fragment :: scripts}"></div>
 	
 </body>
 

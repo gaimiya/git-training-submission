@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="https://www.thymeleaf.org">
+<html xmlns:th="https://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
 	<div th:replace="~{fragment :: meta}"></div>
@@ -20,7 +20,7 @@
 
 						<div th:if="${param.error}" class="alert alert-danger">メールアドレスまたはパスワードが正しくありません。</div>
 
-						<form th:acthon="@{/login}" method="post">
+						<form th:action="@{/login}" method="post">
 							<div class="form-group mb-3">
 								<input type="text" class="form-control" name="username" autocomplete="email"
 									placeholder="メールアドレス" autofocus>
@@ -48,7 +48,7 @@
 		<div th:replace="~{fragment :: footer}"></div>
 	</div>
 
-	<div th:replace="~{fragment :: script}"></div>
+	<div th:replace="~{fragment :: scripts}"></div>
 </body>
 
 </html>
