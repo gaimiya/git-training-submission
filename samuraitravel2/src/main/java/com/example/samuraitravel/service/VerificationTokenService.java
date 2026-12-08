@@ -19,6 +19,7 @@ public class VerificationTokenService {
 	public void create(User user, String token) {
 		VerificationToken vT = new VerificationToken();
 		vT.setUser(user);
+		vT.setToken(token);
 		vTR.save(vT);
 	}
 	

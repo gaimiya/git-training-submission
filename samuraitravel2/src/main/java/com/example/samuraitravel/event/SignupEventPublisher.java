@@ -1,9 +1,9 @@
-package com.example.samuraitravel.entity;
+package com.example.samuraitravel.event;
 
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Component;
 
-import com.example.samuraitravel.event.SignupEvent;
+import com.example.samuraitravel.entity.User;
 
 @Component
 public class SignupEventPublisher {
