@@ -53,5 +53,14 @@ public class UserController {
 			FieldError fieldError = new FieldError(bindingResult.getObjectName(), "email", "すでに登録済みのメールアドレスです。");
 			bindingResult.addError(fieldError);
 		}
+		
+		if (bindingResult.hasErrors()) {
+			return "user/edit";
+		}
+		
+		uS.update(userEditForm);
+		redirectAttributes.addFlashAttribute("successMessage", "会員登録を編集しました。");
+		
+		return "redirect:/user";
 	}
 }
