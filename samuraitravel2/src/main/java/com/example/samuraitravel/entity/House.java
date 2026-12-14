@@ -37,7 +37,7 @@ public class House {
 	private String postalCode;
 	
 	@Column(name = "address")
-	private String Address;
+	private String address;
 	
 	@Column(name = "phone_number")
 	private String phoneNumber;
