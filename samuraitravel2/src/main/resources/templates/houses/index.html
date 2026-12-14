@@ -119,7 +119,31 @@
 						</div>
 					</div>
 
-					<div class="card mb-3">
+					<!--					<div class="card mb-3">-->
+					<!--						<div class="card-header">-->
+					<!--							1泊あたりの予算から探す-->
+					<!--						</div>-->
+					<!--						<div class="card-body">-->
+					<!--							<form method="get" th:action="@{/houses}" class="w-100">-->
+					<!--								<div class="form-group mb-3">-->
+					<!--									<select class="form-control form-select" name="price">-->
+					<!--										<option value="hidden">選択してください</option>-->
+					<!--										<option value="6000" th:selected="${price == 6000}">6,000円以内</option>-->
+					<!--										<option value="7000" th:selected="${price == 7000}">7,000円以内</option>-->
+					<!--										<option value="8000" th:selected="${price == 8000}">8,000円以内</option>-->
+					<!--										<option value="9000" th:selected="${price == 9000}">9,000円以内</option>-->
+					<!--										<option value="10000" th:selected="${price == 10000}">10,000円以内</option>-->
+					<!--									</select>-->
+					<!--								</div>-->
+					<!--								<div class="form-group">-->
+					<!--									<button type="submit"-->
+					<!--										class="btn text-while shadow-sm w-100 samuraitravel-btn">検索</button>-->
+					<!--								</div>-->
+					<!--							</form>-->
+					<!--						</div>-->
+					<!--					</div>-->
+
+					<div class="caard mb-3">
 						<div class="card-header">
 							1泊あたりの予算から探す
 						</div>
@@ -137,31 +161,74 @@
 								</div>
 								<div class="form-group">
 									<button type="submit"
-										class="btn text-while shadow-sm w-100 samuraitravel-btn">検索</button>
+										class="btn text-white shadow-sm w-100 samuraitravel-btn">検索</button>
 								</div>
 							</form>
 						</div>
 					</div>
 				</div>
-				
+
 				<div class="col">
 					<div class="d-flex justify-content-between flex-wrap">
-						<p th:if="${housePage.getTotalPages() > 1}" class="fs-5 mb-3" th:text="${'検索結果：' + housePage.getTotalElements() + '件'}"></p>
+						<p th:if="${housePage.getTotalPages() > 1}" class="fs-5 mb-3"
+							th:text="${'検索結果：' + housePage.getTotalElements() + '件' + '(' + (housePage.getNumber() + 1) + '/' + housePage.getTotalPages() + 'ページ '}">
+						</p>
+						<p th:unless="${housePage.getTotalPages() > 1}" class="fs-5 mb-3"
+							th:text="${'検索結果：' + housePage.getTotalElements() + '件'}"></p>
 					</div>
-					
+
 					<div class="mb-3" th:each="house : ${housePage}">
 						<a th:href="@{houses/__${house.getId()}__}" class="link-dark samuraitravel-card-link">
 							<div class="card h-100">
 								<div class="row g-0">
 									<div class="row g-0">
 										<div class="col-md-4">
-											<img th:if="${house.getImageName()}" th:src="@{/storage/__${house.getImageName()}__}" class="card-img-top samuraitravel-horizontal-card-image" alt="店舗画像">
-											<img th:unless="${house.getImageName()}" th:src="@{/images/noImage.png}" class="card-img-top samuraitravel-horizontal-card-image" alt="NO IMAGE">
+											<img th:if="${house.getImageName()}"
+												th:src="@{/storage/__${house.getImageName()}__}"
+												class="card-img-top samuraitravel-horizontal-card-image" alt="店舗画像">
+											<img th:unless="${house.getImageName()}" th:src="@{/images/noImage.png}"
+												class="card-img-top samuraitravel-horizontal-card-image" alt="NO IMAGE">
 										</div>
-										
+
+										<div class="col-md-8">
+											<div class="card-body">
+												<h3 class="card-title mb-3" th:text="${house.getName()}"></h3>
+
+												<hr class="mb-3">
+												<p class="card-text mb-2">
+													<span th:text="${house.getDescription()}"></span>
+												</p>
+
+												<p class="card-text mb-2">
+													<small class="text-muted"
+														th:text="${'〒' + house.getPostalCode()}"></small>
+													<small class="text-muted" th:text="${house.getAddress()}"></small>
+												</p>
+
+												<p class="card-text">
+													<span
+														th:text="${#numbers.formatInteger(house.getPrice(), 1, 'COMMA') + '円/泊'}"></span>
+												</p>
+											</div>
+										</div>
 									</div>
 								</div>
-							</div>
+								
+<!--							ページネーション-->
+								<div th:if="${housePage.getTotalPages() > 1}" class="d-flex justify-content-center">
+									<nav aria-label="民宿一覧ページ">
+										<ul class="pagination">
+											<li class="page-item">
+												<span th:if="${housePage.isFirst()}" class="page-link disabled">前</span>
+												<a th:unless="${housePage.isFirst()}" th:href="@{/houses(page = ${housePage.getNumber() - 1}, keyword = ${keyword}, area = ${area}, price = ${price})}" class="page-link samuraitravel-page-ltem">前</a>
+											</li>
+											<li th:each="i : ${#numbers.sequence(0, housePage.getTotalPages() - 1)}" class="page-item">
+												<span th:if="${i == housePage.getNumber()}" class="page-link active samuraitravel-active"></span>
+												<a th:unless="${i == housePage.getNumber()}" th:href="@{/houses(page = ${i}, keyword = ${keyword}, area = ${area})}"></a>
+											</li>
+										</ul>
+									</nav>
+								</div>
 						</a>
 					</div>
 				</div>
